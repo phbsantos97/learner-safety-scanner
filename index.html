@@ -37,7 +37,7 @@
  </div>
  <div id="result" role="status" aria-live="polite"></div>
  <p class="muted">If camera access does not work inside Facebook Messenger, open this page in Chrome or another browser.</p>
- <a id="backBtn" class="btn primary" href="#">BACK TO DASHBOARD</a>
+ <a id="backBtn" class="btn primary" href="#" target="_top">BACK TO DASHBOARD</a>
 </section></main>
 <script>
 const FALLBACK_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzgFuR_SwJ-ewwwR0SyJ1pwyI2USRJk8_1gmYAT1W7_yNP0y2Yvibz1pkwlRO3Orgde/exec';
@@ -49,6 +49,7 @@ const session = params.get('session') || '';
 const incident = params.get('incident') || '';
 document.getElementById('backBtn').href = dashboardUrl ||
  (SCRIPT_URL + '?page=dashboard&session=' + encodeURIComponent(session));
+document.getElementById('backBtn').target = '_top';
 const incidentBanner = document.getElementById('incidentBanner');
 const allowedIncidents = ['Fire','Earthquake','Active Shooting','Flash Flood'];
 if (allowedIncidents.includes(incident)) {
